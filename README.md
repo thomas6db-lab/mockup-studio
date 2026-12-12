@@ -4,11 +4,25 @@ A Chrome extension that changes what a website shows, in your own browser only. 
 
 ## Install
 
-1. On GitHub, click **Code**, then **Download ZIP**, and unzip it. Keep the folder: Chrome runs the extension from it.
-2. Open `chrome://extensions` and switch on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the unzipped folder, the one with `manifest.json` in it.
+It takes about two minutes. You need Chrome 111 or later on a computer. There is nothing to build and no account to make.
 
-It needs Chrome 111 or later. There is nothing to build.
+1. **Download it.** [Download the ZIP](https://github.com/thomas6db-lab/mockup-studio/archive/refs/heads/main.zip) and unzip it. Put the folder somewhere it can stay: Chrome runs the extension from there, so it stops working if you move or delete it.
+2. **Open the extensions page.** Type `chrome://extensions` in the address bar and press Enter.
+3. **Switch on Developer mode**, top right on that page.
+4. **Load it.** Click **Load unpacked** and choose the folder that has `manifest.json` directly in it, usually `mockup-studio-main`.
+5. **Pin it.** Click the puzzle piece in the Chrome toolbar, then the pin next to Mockup Studio.
+
+To check that it works, open any website, click the Mockup Studio button and choose **Turn on**. The page reloads and a toolbar appears at the bottom.
+
+**Update:** download the ZIP again, replace the files in the same folder, and press the reload arrow on the Mockup Studio card in `chrome://extensions`. Your changes are kept.
+
+**Remove:** click **Remove** on that same card. This also deletes the changes you saved in it.
+
+| Problem | Fix |
+| --- | --- |
+| "Manifest file is missing or unreadable" | You chose the folder around it. Go one folder deeper, to the one with `manifest.json` in it. |
+| The button says "Open a website first" | The studio works on http and https pages, not on Chrome's own pages or a new tab. |
+| **Load unpacked** is not there | Developer mode is off. On a work computer, your company may have blocked it. |
 
 ## Use
 
