@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo shop</title>
+<style>
+  body { margin:0; font:15px/1.5 system-ui,sans-serif; color:#18181b; background:#fafafa; }
+  header { position:sticky; top:0; background:#fff; border-bottom:1px solid #ddd; padding:12px 20px; font-weight:600; }
+  main { padding:20px; max-width:640px; }
+  .order { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; margin:10px 0; }
+  button { font:inherit; padding:7px 12px; }
+</style>
+</head>
+<body>
+  <header>Demo shop</header>
+  <main>
+    <h1>Orders</h1>
+    <p>A small page to try Mockup Studio on. <span id="total"></span></p>
+    <img id="photo" alt="Shop photo" width="120" height="60" src="../icons/icon128.png">
+    <div id="list"></div>
+    <button id="save">Save an order</button> <span id="result"></span>
+  </main>
+  <script>
+    function draw(data) {
+      document.getElementById('total').textContent = data.total + ' orders in total.';
+      document.getElementById('list').replaceChildren(...data.orders.map((o) => {
+        const d = document.createElement('div'); d.className = 'order';
+        ['customer', 'email', 'amount'].forEach((k) => { const s = document.createElement('div'); s.textContent = k === 'amount' ? '€ ' + o.amount + (o.paid ? ' · paid' : ' · open') : o[k]; d.append(s); });
+        return d;
+      }));
+    }
+    const result = document.getElementById('result');
+    fetch('orders.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(draw).catch((e) => { document.getElementById('list').textContent = 'Could not load orders (' + e.message + ')'; });
+    document.getElementById('save').onclick = () => fetch('orders.json', { method: 'PUT', body: '{}' }).then((r) => { result.textContent = 'Sent, status ' + r.status; }, () => { result.textContent = 'Not sent'; });
+  </script>
+</body>
+</html>

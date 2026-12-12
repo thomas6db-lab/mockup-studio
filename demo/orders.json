@@ -1,0 +1,8 @@
+{
+  "total": 3,
+  "orders": [
+    { "id": 1, "customer": "Robin Example", "email": "robin@shop.test", "amount": 42.5, "paid": true },
+    { "id": 2, "customer": "Sam Sample", "email": "sam@shop.test", "amount": 18, "paid": false },
+    { "id": 3, "customer": "Alex Demo", "email": "alex@shop.test", "amount": 96, "paid": true }
+  ]
+}

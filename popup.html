@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup Studio</title>
+<style>
+  :root { --bg:#fff; --ink:#18181b; --mut:#62626b; --line:rgba(24,24,27,.18); --a:#2563eb; color-scheme:light dark; }
+  @media (prefers-color-scheme:dark) { :root { --bg:#1c1c20; --ink:#f4f4f5; --mut:#a9a9b3; --line:rgba(255,255,255,.22); } }
+  body { margin:0; width:270px; padding:14px; background:var(--bg); color:var(--ink); font:13.5px/1.45 system-ui,sans-serif; display:grid; gap:10px; box-sizing:border-box; }
+  h1 { margin:0; font-size:14px; } p { margin:0; font-size:12.5px; color:var(--mut); overflow-wrap:anywhere; }
+  button { font:inherit; padding:8px 12px; border-radius:8px; border:1px solid var(--line); background:transparent; color:inherit; cursor:pointer; }
+  button.main { background:var(--a); border-color:var(--a); color:#fff; font-weight:500; }
+  button.small { border:0; padding:2px; font-size:12px; color:var(--mut); text-align:left; text-decoration:underline; }
+  button:focus-visible { outline:2px solid var(--a); outline-offset:2px; }
+  [hidden] { display:none; }
+</style>
+</head>
+<body>
+  <h1 id="name"></h1>
+  <p id="note" role="status"></p>
+  <button id="toggle" type="button" hidden></button>
+  <button id="shot" type="button" hidden>Save screenshot</button>
+  <button id="show" type="button" hidden>Hide or show the studio</button>
+  <button id="clear" class="small" type="button">Erase my changes on all sites</button>
+  <script src="src/config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
